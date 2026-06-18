@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AktoTech — Dashboard</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50:  '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#1e1b4b',
+            },
+            surface: '#0f0f1a',
+            card:    '#1a1a2e',
+            border:  '#2a2a45',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- CSS customizado -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-surface text-white font-sans min-h-screen">
+
+  <!-- ── SIDEBAR (desktop) ── -->
+  <aside id="sidebar" class="sidebar fixed top-0 left-0 h-full w-64 bg-card border-r border-border flex flex-col z-30 transition-transform duration-300">
+
+    <!-- Logo -->
+    <div class="flex items-center gap-3 px-6 py-5 border-b border-border">
+      <div class="w-9 h-9 rounded-xl bg-primary-600 flex items-center justify-center">
+        <i class="fa-solid fa-bolt text-white text-sm"></i>
+      </div>
+      <span class="text-xl font-bold tracking-tight">Akto<span class="text-primary-500">Tech</span></span>
+    </div>
+
+    <!-- Nav -->
+    <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto">
+      <a href="#" class="nav-link active">
+        <i class="fa-solid fa-house-chimney w-5 text-center"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-link">
+        <i class="fa-solid fa-arrow-trend-up w-5 text-center"></i>
+        <span>Receitas</span>
+      </a>
+      <a href="#" class="nav-link">
+        <i class="fa-solid fa-arrow-trend-down w-5 text-center"></i>
+        <span>Despesas</span>
+      </a>
+      <a href="#" class="nav-link">
+        <i class="fa-solid fa-clock-rotate-left w-5 text-center"></i>
+        <span>Histórico</span>
+      </a>
+      <a href="#" class="nav-link">
+        <i class="fa-solid fa-wallet w-5 text-center"></i>
+        <span>Contas</span>
+      </a>
+      <a href="#" class="nav-link">
+        <i class="fa-solid fa-sliders w-5 text-center"></i>
+        <span>Ajustes</span>
+      </a>
+    </nav>
+
+    <!-- Usuário -->
+    <div class="px-4 py-4 border-t border-border">
+      <div class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-border/40 transition cursor-pointer">
+        <div class="w-9 h-9 rounded-full bg-primary-700 flex items-center justify-center font-semibold text-sm">AS</div>
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium truncate">Akio Serizawa</p>
+          <p class="text-xs text-slate-400 truncate">akio@aktotech.com</p>
+        </div>
+        <i class="fa-solid fa-right-from-bracket text-slate-400 text-xs"></i>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── TOPBAR (mobile) ── -->
+  <header class="lg:hidden fixed top-0 left-0 right-0 z-20 bg-card border-b border-border flex items-center justify-between px-4 h-14">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg bg-primary-600 flex items-center justify-center">
+        <i class="fa-solid fa-bolt text-white text-xs"></i>
+      </div>
+      <span class="font-bold">Akto<span class="text-primary-500">Tech</span></span>
+    </div>
+    <button id="menu-btn" class="w-9 h-9 rounded-lg border border-border flex items-center justify-center text-slate-400 hover:text-white transition">
+      <i class="fa-solid fa-bars text-sm"></i>
+    </button>
+  </header>
+
+  <!-- ── OVERLAY (mobile) ── -->
+  <div id="overlay" class="fixed inset-0 bg-black/60 z-20 hidden lg:hidden"></div>
+
+  <!-- ── CONTEÚDO PRINCIPAL ── -->
+  <main class="lg:ml-64 pt-14 lg:pt-0 min-h-screen">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+      <!-- Saudação -->
+      <div class="mb-8">
+        <p class="text-slate-400 text-sm mb-1">Bem-vindo de volta,</p>
+        <h1 class="text-2xl sm:text-3xl font-bold">Akio Serizawa <span class="wave">👋</span></h1>
+      </div>
+
+      <!-- Conta ativa -->
+      <div class="conta-card rounded-2xl p-5 mb-8 relative overflow-hidden">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="relative z-10">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <p class="text-indigo-200 text-xs font-medium uppercase tracking-widest mb-1">Conta Principal</p>
+              <p class="text-slate-300 text-sm">Nubank · Ag 0001 · CC 12345-6</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+              <i class="fa-solid fa-credit-card text-white"></i>
+            </div>
+          </div>
+          <div>
+            <p class="text-indigo-200 text-xs mb-1">Saldo disponível</p>
+            <p class="text-4xl font-bold tracking-tight">R$ 12.458,90</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cards de resumo -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+
+        <div class="summary-card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-4">
+            <p class="text-slate-400 text-sm">Receitas (mês)</p>
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 flex items-center justify-center">
+              <i class="fa-solid fa-arrow-up text-emerald-400 text-sm"></i>
+            </div>
+          </div>
+          <p class="text-2xl font-bold text-emerald-400">R$ 8.500,00</p>
+          <p class="text-xs text-slate-500 mt-1">+12% em relação ao mês anterior</p>
+        </div>
+
+        <div class="summary-card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-4">
+            <p class="text-slate-400 text-sm">Despesas (mês)</p>
+            <div class="w-9 h-9 rounded-xl bg-red-500/15 flex items-center justify-center">
+              <i class="fa-solid fa-arrow-down text-red-400 text-sm"></i>
+            </div>
+          </div>
+          <p class="text-2xl font-bold text-red-400">R$ 3.241,10</p>
+          <p class="text-xs text-slate-500 mt-1">-5% em relação ao mês anterior</p>
+        </div>
+
+        <div class="summary-card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-4">
+            <p class="text-slate-400 text-sm">Movimentações</p>
+            <div class="w-9 h-9 rounded-xl bg-primary-500/15 flex items-center justify-center">
+              <i class="fa-solid fa-receipt text-primary-500 text-sm"></i>
+            </div>
+          </div>
+          <p class="text-2xl font-bold">27</p>
+          <p class="text-xs text-slate-500 mt-1">transações este mês</p>
+        </div>
+
+      </div>
+
+      <!-- Transações recentes -->
+      <div class="summary-card rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-5">
+          <h2 class="font-semibold text-base">Transações Recentes</h2>
+          <a href="#" class="text-primary-500 text-xs font-medium hover:text-primary-400 transition">Ver todas</a>
+        </div>
+
+        <div class="space-y-1">
+
+          <div class="transacao-item flex items-center gap-4 px-3 py-3 rounded-xl">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 flex items-center justify-center flex-shrink-0">
+              <i class="fa-solid fa-briefcase text-emerald-400 text-sm"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="font-medium text-sm truncate">Salário Junho</p>
+              <p class="text-xs text-slate-400">Trabalho · 05 jun 2026</p>
+            </div>
+            <span class="text-emerald-400 font-semibold text-sm whitespace-nowrap">+ R$ 8.500,00</span>
+          </div>
+
+          <div class="transacao-item flex items-center gap-4 px-3 py-3 rounded-xl">
+            <div class="w-10 h-10 rounded-xl bg-red-500/15 flex items-center justify-center flex-shrink-0">
+              <i class="fa-solid fa-house text-red-400 text-sm"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="font-medium text-sm truncate">Aluguel</p>
+              <p class="text-xs text-slate-400">Moradia · 10 jun 2026</p>
+            </div>
+            <span class="text-red-400 font-semibold text-sm whitespace-nowrap">- R$ 1.400,00</span>
+          </div>
+
+          <div class="transacao-item flex items-center gap-4 px-3 py-3 rounded-xl">
+            <div class="w-10 h-10 rounded-xl bg-red-500/15 flex items-center justify-center flex-shrink-0">
+              <i class="fa-solid fa-cart-shopping text-red-400 text-sm"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="font-medium text-sm truncate">Supermercado Extra</p>
+              <p class="text-xs text-slate-400">Alimentação · 12 jun 2026</p>
+            </div>
+            <span class="text-red-400 font-semibold text-sm whitespace-nowrap">- R$ 487,30</span>
+          </div>
+
+          <div class="transacao-item flex items-center gap-4 px-3 py-3 rounded-xl">
+            <div class="w-10 h-10 rounded-xl bg-red-500/15 flex items-center justify-center flex-shrink-0">
+              <i class="fa-solid fa-bolt text-red-400 text-sm"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="font-medium text-sm truncate">Conta de Luz (3/6)</p>
+              <p class="text-xs text-slate-400">Contas · 14 jun 2026</p>
+            </div>
+            <span class="text-red-400 font-semibold text-sm whitespace-nowrap">- R$ 213,60</span>
+          </div>
+
+          <div class="transacao-item flex items-center gap-4 px-3 py-3 rounded-xl">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 flex items-center justify-center flex-shrink-0">
+              <i class="fa-solid fa-hand-holding-dollar text-emerald-400 text-sm"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="font-medium text-sm truncate">Freela — Landing Page</p>
+              <p class="text-xs text-slate-400">Renda Extra · 16 jun 2026</p>
+            </div>
+            <span class="text-emerald-400 font-semibold text-sm whitespace-nowrap">+ R$ 1.200,00</span>
+          </div>
+
+          <div class="transacao-item flex items-center gap-4 px-3 py-3 rounded-xl">
+            <div class="w-10 h-10 rounded-xl bg-red-500/15 flex items-center justify-center flex-shrink-0">
+              <i class="fa-solid fa-dumbbell text-red-400 text-sm"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="font-medium text-sm truncate">Academia Smart Fit</p>
+              <p class="text-xs text-slate-400">Saúde · 17 jun 2026</p>
+            </div>
+            <span class="text-red-400 font-semibold text-sm whitespace-nowrap">- R$ 99,90</span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ── BOTTOM NAV (mobile) ── -->
+  <nav class="lg:hidden fixed bottom-0 left-0 right-0 bg-card border-t border-border flex z-20">
+    <a href="#" class="bottom-nav-link active">
+      <i class="fa-solid fa-house-chimney"></i>
+      <span>Início</span>
+    </a>
+    <a href="#" class="bottom-nav-link">
+      <i class="fa-solid fa-arrow-trend-up"></i>
+      <span>Receitas</span>
+    </a>
+    <a href="#" class="bottom-nav-link">
+      <i class="fa-solid fa-arrow-trend-down"></i>
+      <span>Despesas</span>
+    </a>
+    <a href="#" class="bottom-nav-link">
+      <i class="fa-solid fa-clock-rotate-left"></i>
+      <span>Histórico</span>
+    </a>
+    <a href="#" class="bottom-nav-link">
+      <i class="fa-solid fa-wallet"></i>
+      <span>Contas</span>
+    </a>
+  </nav>
+
+  <!-- Script menu mobile -->
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+
+    function openMenu() {
+      sidebar.classList.add('sidebar-open');
+      overlay.classList.remove('hidden');
+    }
+    function closeMenu() {
+      sidebar.classList.remove('sidebar-open');
+      overlay.classList.add('hidden');
+    }
+
+    menuBtn.addEventListener('click', openMenu);
+    overlay.addEventListener('click', closeMenu);
+  </script>
+
+</body>
+</html>

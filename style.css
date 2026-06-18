@@ -1,0 +1,167 @@
+/* ── Importações ── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ── Reset base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Scrollbar personalizada ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0f0f1a;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a45;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4f46e5;
+}
+
+/* ── Sidebar ── */
+.sidebar {
+  transform: translateX(-100%);
+}
+
+/* Desktop: sidebar sempre visível */
+@media (min-width: 1024px) {
+  .sidebar {
+    transform: translateX(0);
+  }
+}
+
+/* Mobile: sidebar abre via JS */
+.sidebar-open {
+  transform: translateX(0) !important;
+}
+
+/* ── Links de navegação da sidebar ── */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #94a3b8;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.nav-link:hover {
+  background-color: rgba(99, 102, 241, 0.1);
+  color: #ffffff;
+}
+
+.nav-link.active {
+  background-color: rgba(99, 102, 241, 0.15);
+  color: #818cf8;
+}
+
+/* ── Card da conta ── */
+.conta-card {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 60%, #a855f7 100%);
+  box-shadow: 0 20px 60px rgba(99, 102, 241, 0.3);
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.orb-1 {
+  width: 200px;
+  height: 200px;
+  background: #a855f7;
+  top: -60px;
+  right: -40px;
+}
+
+.orb-2 {
+  width: 160px;
+  height: 160px;
+  background: #4f46e5;
+  bottom: -50px;
+  left: 20px;
+}
+
+/* ── Cards de resumo ── */
+.summary-card {
+  background-color: #1a1a2e;
+  border: 1px solid #2a2a45;
+  transition: border-color 0.2s;
+}
+
+.summary-card:hover {
+  border-color: rgba(99, 102, 241, 0.4);
+}
+
+/* ── Itens de transação ── */
+.transacao-item {
+  transition: background-color 0.15s;
+  cursor: default;
+}
+
+.transacao-item:hover {
+  background-color: rgba(42, 42, 69, 0.5);
+}
+
+/* ── Emoji wave ── */
+.wave {
+  display: inline-block;
+  animation: wave 2.5s ease-in-out infinite;
+  transform-origin: 70% 70%;
+}
+
+@keyframes wave {
+  0%,  60%, 100% { transform: rotate(0deg); }
+  10% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  30% { transform: rotate(14deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+}
+
+/* ── Bottom nav (mobile) ── */
+.bottom-nav-link {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 4px;
+  font-size: 0.625rem;
+  font-weight: 500;
+  color: #64748b;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.bottom-nav-link i {
+  font-size: 1.1rem;
+}
+
+.bottom-nav-link:hover {
+  color: #818cf8;
+}
+
+.bottom-nav-link.active {
+  color: #818cf8;
+}
+
+/* ── Padding extra no mobile para o bottom nav ── */
+@media (max-width: 1023px) {
+  main {
+    padding-bottom: 5rem;
+  }
+}
